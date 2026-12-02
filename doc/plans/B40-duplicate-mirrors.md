@@ -45,11 +45,11 @@ Rationale for the orphan walk rather than per-tick: the walk runs on FullSync on
 - `internal/sync/inventory_test.go`: winner table (both orders), three-way with log assertions, same-ID guard, hierarchy test (parents + instances, three orders, walk deletes only the losing series), B16 test asserts no duplicate recorded.
 - `internal/sync/orphan.go`: `ReasonDuplicateMirror`, `deleteDuplicates` step 0 in `Walk`.
 - `internal/sync/orphan_test.go`: losers deleted for own source only, no `events.get`, winner untouched, retry on failure.
-- `SPEC.md`, `doc/bugs.md` B40, `CLAUDE.md` note, `next.md`.
+- `SPEC.md`, `doc/bugs.md` B40, `AGENTS.md` note, `next.md`.
 
 ## Steps
 
-- [x] Codex plan review (thread in scratchpad codex/b40; accepted: newest-Updated-first, once-per-tuple log, separate drop op, retry-on-failure; rejected: dropping CLAUDE.md/next.md updates - project workflow requires them)
+- [x] Codex plan review (thread in scratchpad codex/b40; accepted: newest-Updated-first, once-per-tuple log, separate drop op, retry-on-failure; rejected: dropping AGENTS.md/next.md updates - project workflow requires them)
 - [x] Tests (red) for inventory + orphan
 - [x] Implement
 - [x] `mise run check`

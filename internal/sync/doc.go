@@ -13,7 +13,7 @@
 //   - drift.go: drift-handling helpers shared between the inventory-hit code
 //     path and the v1 migration cells.
 //   - migration.go: the two v1-specific cells (migration_upgrade,
-//     migration_source_won) that live outside mirror.Classify per CLAUDE.md
+//     migration_source_won) that live outside mirror.Classify per AGENTS.md
 //     "v1 migration cells live in callers".
 //   - helpers.go: patchMirrorWithChecksum (the SPEC §"Computing the checksum
 //     from the post-write event" two-step write).

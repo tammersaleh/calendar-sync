@@ -1,6 +1,6 @@
 # B28 - target-delta phase dead in production; recurring target edits clobbered
 
-Plan doc. Read this, then `doc/bugs.md` B28/B29/B30, then `CLAUDE.md`.
+Plan doc. Read this, then `doc/bugs.md` B28/B29/B30, then `AGENTS.md`.
 
 Branch: `fix/target-token-pagination`.
 
@@ -251,7 +251,7 @@ All six shipped items are DONE, reviewed clean, and merged to local `main`
 - [x] Item 5 (staged reads + batch preflight).
 - [x] Item 6 (cancellation quarantine).
 - [x] `doc/bugs.md`: B28/B29/B30 fixed; B31-B36 open.
-- [x] SPEC.md + CLAUDE.md corrections.
+- [x] SPEC.md + AGENTS.md corrections.
 - [x] Code review - clean, no critical or data-loss findings. It verified
       the quarantine specifically (no path from a target tombstone reaches a
       revive cell), the readiness gating (a stale index can never answer

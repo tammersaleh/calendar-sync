@@ -152,7 +152,7 @@ Fix, in three parts:
 
 3. An empty token from a successful seed is now a seed error, never stored. Map invariant: an entry in `targetSyncTokens` exists only when it holds a usable token; there is no "present but empty" state. A tokenless target warns once on the transition (latch reset on recovery) instead of staying silent - silence is what let this hide for months.
 
-Note the old SPEC/CLAUDE.md claim that Google "omitted nextSyncToken on a long delta" was wrong. A terminal page without a sync token means truncation, not a large calendar.
+Note the old SPEC/AGENTS.md claim that Google "omitted nextSyncToken on a long delta" was wrong. A terminal page without a sync token means truncation, not a large calendar.
 
 ### B29 - inherited recurring mirror instances clobbered genuine target edits (CRITICAL)
 

@@ -120,7 +120,7 @@ func TestScheduler_FastTrackFiresImmediately(t *testing.T) {
 }
 
 // recordFullSyncRan clears the fast-track flag and resets both timers.
-// Per the algorithm in CLAUDE.md / proposal, nextTickAt is recomputed from
+// Per the algorithm in AGENTS.md / proposal, nextTickAt is recomputed from
 // "now" (not from "old nextTickAt + interval") so a long FullSync doesn't
 // double-fire the next tick.
 func TestScheduler_RecordFullSyncResetsTimers(t *testing.T) {

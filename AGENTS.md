@@ -14,7 +14,7 @@ Work is driven by `SPEC.md`. Every change - feature, bug fix, perf fix, refactor
 5. Keep commits small and conventional. Commit types drive releases - see "Release versioning" below.
 6. **MANDATORY code review before push** (code changes only - skip for docs-only changes where every modified file is Markdown or plain-text documentation): spawn a `feature-dev:code-reviewer` sub-agent on the pending changes (`git diff main...HEAD` for a branch, or on the commits about to push for direct-to-main work). Tell the reviewer to scrutinize tests: look for tests that don't actually test what they claim, useless tests, and missing test coverage. Address every important or critical finding. **Re-run the reviewer after addressing feedback** to confirm the fixes are clean - "before and after" reviews are both required. Never push code without a clean review pass. Skipping is not acceptable regardless of how small a code change looks; the docs carve-out is the only exception.
 7. Merge to main and **push** - this is the standing default, do not ask. After pushing a release-triggering commit (`feat:`/`fix:`), **wait for the release to cut, then install and run it** per "Installing a release" below. The job isn't done at "pushed" - it's done when the released binary is installed AND the restarted daemon is running it. The ONLY exception is the SSH agent being unreachable: then leave the commit stacked locally and tell the user - never block waiting for auth. See "Git" below.
-8. Retrospective: review your approach and these instructions. Update CLAUDE.md with anything you learned that would help future sessions. Update `next.md` so the next session can pick up; add a `doc/bugs.md` entry for any bug fixed.
+8. Retrospective: review your approach and these instructions. Update AGENTS.md with anything you learned that would help future sessions. Update `next.md` so the next session can pick up; add a `doc/bugs.md` entry for any bug fixed.
 9. Move on to the next feature.
 
 ## Implementation strategy
@@ -22,7 +22,7 @@ Work is driven by `SPEC.md`. Every change - feature, bug fix, perf fix, refactor
 Implementation work for each `next.md`-layer-sized chunk runs in a per-layer subagent to keep main-context low. The pattern:
 
 1. **Plan in main.** Identify files to create, types/interfaces to define, which prior packages to import. Read the relevant `SPEC.md` sections.
-2. **Spawn a `general-purpose` subagent** with: the SPEC excerpt, the interfaces from prior layers it'll consume, the types it should produce, the test conventions from this CLAUDE.md, and the explicit list of files to write. The subagent returns implementation + tests in the working tree.
+2. **Spawn a `general-purpose` subagent** with: the SPEC excerpt, the interfaces from prior layers it'll consume, the types it should produce, the test conventions from this AGENTS.md, and the explicit list of files to write. The subagent returns implementation + tests in the working tree.
 3. **In main: run `mise run check`** to verify tests + lint pass. If they don't, address in main or send back to the subagent.
 4. **Spawn `feature-dev:code-reviewer`** on the diff (per "Workflow" step 6). Mandatory.
 5. **Address findings.** Small fixes in main; substantial ones via another subagent. Re-run code-reviewer for the second pass.

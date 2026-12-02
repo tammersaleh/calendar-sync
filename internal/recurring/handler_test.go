@@ -24,7 +24,7 @@ type recordedCall struct {
 	PatchBody  *gws.PatchEvent
 }
 
-// stubAPI is a hand-rolled in-process API stub. CLAUDE.md "Testing" prefers
+// stubAPI is a hand-rolled in-process API stub. AGENTS.md "Testing" prefers
 // this over the fake-gws harness for unit-level work where the gws argv shape
 // isn't what's under test.
 //

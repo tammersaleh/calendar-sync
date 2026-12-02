@@ -233,7 +233,7 @@ Meshing onward is where decisions 2/3/8 above earn their keep. Current TripIt
 subscription appears standalone (not meshed), so standalone is the likely answer
 — confirm.
 
-## Workflow reminders (project CLAUDE.md)
+## Workflow reminders (project AGENTS.md)
 
 - Red-green-refactor; `mise run test` + `mise run lint` after every change.
 - Mandatory `feature-dev:code-reviewer` pass before push (before AND after

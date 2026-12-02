@@ -11,7 +11,7 @@ import (
 // reconcileNormal implements SPEC.md "Classification logic" step 8 for the
 // non-recurring / parent path. Inventory miss routes to insert (with the
 // 409-handling subroutine in insert.go). Inventory hit runs drift detection
-// and the four-way matrix, including the two v1 migration cells per CLAUDE.md
+// and the four-way matrix, including the two v1 migration cells per AGENTS.md
 // "v1 migration cells live in callers".
 func (c *Classifier) reconcileNormal(ctx context.Context, source *gws.Event) error {
 	tuple := mirror.SourceTuple{CalendarID: c.SourceCalendarID, EventID: source.ID}

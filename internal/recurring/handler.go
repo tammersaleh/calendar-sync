@@ -23,7 +23,7 @@ import (
 // API is the gws-subprocess subset the recurring handler consumes.
 // Production code passes *gws.Client; tests provide a hand-rolled in-process
 // stub. Keeping the interface this narrow keeps the unit tests independent
-// of the fake-gws harness per CLAUDE.md "Testing".
+// of the fake-gws harness per AGENTS.md "Testing".
 type API interface {
 	EventsGet(ctx context.Context, calendarID, eventID string) (*gws.Event, error)
 	EventsPatch(ctx context.Context, calendarID, eventID string, body *gws.PatchEvent) (*gws.Event, error)

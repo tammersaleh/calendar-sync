@@ -145,4 +145,4 @@ A future release may add redaction modes (template-based titles, optional descri
 
 ## Development
 
-See `CLAUDE.md` for workflow and project structure. `SPEC.md` is the source of truth for the entire CLI surface, sync algorithm, state model, and error conditions.
+See `AGENTS.md` for workflow and project structure. `SPEC.md` is the source of truth for the entire CLI surface, sync algorithm, state model, and error conditions.

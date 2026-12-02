@@ -7,7 +7,7 @@ import (
 )
 
 // Tests in this file are package-internal (not gws_test) because they
-// exercise classifyError directly. CLAUDE.md "Testing" section permits
+// exercise classifyError directly. AGENTS.md "Testing" section permits
 // this for functions only accessible within the package.
 
 func TestClassifyError_ZeroExitReturnsNil(t *testing.T) {

@@ -1,6 +1,6 @@
 # next.md
 
-Handoff for the next session. Read this first, then `SPEC.md`, then `CLAUDE.md`.
+Handoff for the next session. Read this first, then `SPEC.md`, then `AGENTS.md`.
 
 ## Where the project stands
 
@@ -18,7 +18,7 @@ FullSync walk (reason `duplicate_mirror`). Reviewed by the feature-dev
 code-reviewer (two passes) and Codex (two passes); Codex's hierarchy finding
 (parent and instance collisions picking winners from opposite series) is
 folded in. See `doc/bugs.md` B40, `doc/plans/B40-duplicate-mirrors.md`, the
-CLAUDE.md note, and SPEC "Mirror inventory rebuild" / full re-sync step 5.
+AGENTS.md note, and SPEC "Mirror inventory rebuild" / full re-sync step 5.
 
 Released as v2.7.2, cask upgraded, daemon kickstarted. Post-restart
 FullSync logged `sync.BuildInventory complete` with `duplicate_tuples:0`
@@ -41,7 +41,7 @@ anchor-only drift delegates to `doRevert` preserving conflict metadata.
 source-delta, target-delta all funnel through it); instance path untouched
 (latent instance-recurrence concern tracked as B39). Reviewed by the
 feature-dev code-reviewer (two passes, clean) and Codex; both findings folded
-in. See the CLAUDE.md architecture note, `doc/bugs.md` B38/B39, and the SPEC
+in. See the AGENTS.md architecture note, `doc/bugs.md` B38/B39, and the SPEC
 "Recurring-parent anchor exception" section.
 
 Released as v2.7.1, installed via `~/packages/go calendar-sync`, daemon
@@ -133,7 +133,7 @@ calendar-sync is feature-complete on the planned scope. Recent work history:
 
     **B26 FIXED** (ships as the next patch, v2.6.1): the feed importer now runs on the per-tick path only, never on the startup/periodic FullSync, so their syncToken reset can't leap past a just-written feed event. `daemon.runFullSync` dropped its `runFeeds` call; `runTick` keeps it. See `doc/bugs.md` B26 and `TestDaemon_FeedsRunOnTickNotFullSync`. **Residual B27 (Open):** a fast-track FullSync (410-triggered, same tick as a Changed import) can still race - rare, self-heals; fix options in `doc/bugs.md` B27.
 
-00. **B25 - daemon `events.delete` always failed on read-only cwd** (merged + pushed to main, commit `ad15273`, ships as the next patch release). Surfaced while clearing ~660 stale Reclaim leftovers off the work calendar (see "Reclaim cleanup" below). The daemon's launchd cwd is `/` (read-only on macOS); gws writes a stray `download.html` there on every 204 (`events.delete`), so each prune logged HTTP 500 + 5 retries (the API delete still landed). Fix wired the already-existing `gws.WithWorkDir` into the production constructor `cmd/gws.go:gwsClient()` via `gwsScratchDir()` (cache→temp→inherit). See `doc/bugs.md` B25 and the CLAUDE.md gotcha.
+00. **B25 - daemon `events.delete` always failed on read-only cwd** (merged + pushed to main, commit `ad15273`, ships as the next patch release). Surfaced while clearing ~660 stale Reclaim leftovers off the work calendar (see "Reclaim cleanup" below). The daemon's launchd cwd is `/` (read-only on macOS); gws writes a stray `download.html` there on every 204 (`events.delete`), so each prune logged HTTP 500 + 5 retries (the API delete still landed). Fix wired the already-existing `gws.WithWorkDir` into the production constructor `cmd/gws.go:gwsClient()` via `gwsScratchDir()` (cache→temp→inherit). See `doc/bugs.md` B25 and the AGENTS.md gotcha.
 
     **Reclaim cleanup (one-time op, not code):** deleted 443 work-calendar Reclaim leftover events (621 incl. recurring instances), each verified via its `reclaim.personalSync.eventId` backlink to still have a live original on the source calendar. The daemon then auto-pruned ~138 spurious personal-side mirrors (138→0). **40 past TripIt events were intentionally KEPT** on the work calendar - their originals had aged out of the read-only TripIt feed, so the Reclaim copy is the only remaining calendar record; all are in the past. If the user later wants them gone, they're the only `reclaim.*`-tagged events left on `work@example.com`.
 
@@ -228,4 +228,4 @@ These are recent additions that shape what's possible:
 
 ## When this file becomes useless
 
-When v2.5.0 has run a quiet week, AND the gws Retry-After upstream issue is closed, AND the v2.4.0 IPC startup observation has not recurred after any subsequent daemon restart, delete this file. History lives in `doc/bugs.md`; design context in `SPEC.md` and `CLAUDE.md`; backlog architecture in `backlog/B17-target-syncToken.md` (until that's deleted too).
+When v2.5.0 has run a quiet week, AND the gws Retry-After upstream issue is closed, AND the v2.4.0 IPC startup observation has not recurred after any subsequent daemon restart, delete this file. History lives in `doc/bugs.md`; design context in `SPEC.md` and `AGENTS.md`; backlog architecture in `backlog/B17-target-syncToken.md` (until that's deleted too).

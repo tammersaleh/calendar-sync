@@ -28,7 +28,7 @@ type recordedCall struct {
 }
 
 // stubAPI is a hand-rolled in-process API implementation used by the layer-6
-// tests. CLAUDE.md "Testing" prefers this over the fake-gws harness for
+// tests. AGENTS.md "Testing" prefers this over the fake-gws harness for
 // unit-level work where the gws argv shape isn't what's under test.
 //
 // Each Op's response is a queue: tests enqueue the expected response(s) in

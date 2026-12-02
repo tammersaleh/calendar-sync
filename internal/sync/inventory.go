@@ -12,7 +12,7 @@ import (
 )
 
 // API is the gws-subprocess subset layer 6 consumes. Production passes
-// *gws.Client; tests provide hand-rolled in-process stubs per CLAUDE.md
+// *gws.Client; tests provide hand-rolled in-process stubs per AGENTS.md
 // "Testing" - the fake-gws harness is reserved for end-to-end command
 // tests where the gws argv shape is what's under test.
 type API interface {

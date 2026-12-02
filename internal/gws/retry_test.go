@@ -8,7 +8,7 @@ import (
 )
 
 // Tests in this file are package-internal (not gws_test) because they
-// exercise withRetry directly. CLAUDE.md "Testing" allows package-internal
+// exercise withRetry directly. AGENTS.md "Testing" allows package-internal
 // tests for functions only accessible within the package.
 
 // programmedFn returns a func that emits the supplied errors in order. The
